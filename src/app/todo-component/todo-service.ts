@@ -1,4 +1,5 @@
-import { Service, signal } from '@angular/core'
+import { HttpClient } from '@angular/common/http'
+import { inject, Service, signal } from '@angular/core'
 
 export interface Todo {
   id: string
@@ -9,29 +10,19 @@ const url = 'https://jsonplaceholder.typicode.com'
 
 @Service()
 export class TodoService {
+  private readonly httpClient = inject(HttpClient)
+
   todos = signal<Todo[]>([])
 
-  async getTodos() {
-    const response = await fetch(`${url}/todos`)
-    if (!response.ok) {
-      throw new Error(`Failed to get todos: ${response.status}`)
-    }
-    const data = (await response.json()) as Todo[]
-
-    this.todos.set(data)
+  getTodos() {
+    this.httpClient.get<Todo[]>(`${url}/todos`).subscribe((data) => {
+      this.todos.set(data)
+    })
   }
 
-  async addTodo(todo: Todo) {
-    const response = await fetch(`${url}/todos`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(todo),
+  addTodo(todo: Todo) {
+    this.httpClient.post<Todo>(`${url}/todos`, todo).subscribe((data) => {
+      this.todos.update((todoList) => [...todoList, data])
     })
-    if (!response.ok) {
-      throw new Error('Failed to add todo')
-    }
-    const data = (await response.json()) as Todo
-
-    this.todos.update((todoList) => [...todoList, data])
   }
 }
