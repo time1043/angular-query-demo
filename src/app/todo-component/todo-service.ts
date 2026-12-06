@@ -18,8 +18,6 @@ export class TodoService {
   }
 
   addTodo(todo: Todo) {
-    this.httpClient.post<Todo>(`${url}/todos`, todo).subscribe((data) => {
-      // this.todos.update((todoList) => [...todoList, data])
-    })
+    return lastValueFrom(this.httpClient.post<Todo>(`${url}/todos`, todo))
   }
 }

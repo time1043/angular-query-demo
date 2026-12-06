@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core'
 import { form, FormField, minLength, pattern, required } from '@angular/forms/signals'
-import { injectQuery } from '@tanstack/angular-query'
+import { injectMutation, injectQuery, QueryClient } from '@tanstack/angular-query'
 import { Todo, TodoService } from './todo-service'
 
 @Component({
@@ -10,12 +10,20 @@ import { Todo, TodoService } from './todo-service'
   templateUrl: './todo-component.html',
 })
 export class TodoComponent {
+  private readonly queryClient = inject(QueryClient)
   private readonly todoService = inject(TodoService)
 
   readonly todosQuery = injectQuery(() => ({
     queryKey: ['todos'],
     queryFn: () => this.todoService.getTodos(),
     // enabled: true, // default true
+  }))
+
+  readonly addTodoMutation = injectMutation(() => ({
+    mutationFn: (todo: Todo) => this.todoService.addTodo(todo),
+    onSuccess: () => {
+      this.queryClient.invalidateQueries({ queryKey: ['todos'] })
+    },
   }))
 
   todoModel = signal<Todo>({
@@ -32,7 +40,7 @@ export class TodoComponent {
     if (this.todoForm().invalid()) return
 
     const newTodo = this.todoForm().value()
-    this.todoService.addTodo(newTodo)
+    this.addTodoMutation.mutate(newTodo)
 
     this.todoForm().value.set({ id: String(Date.now()), title: '' })
   }
