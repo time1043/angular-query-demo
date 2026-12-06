@@ -12,9 +12,9 @@
     </ul>
   }
 
-  <button (click)="todoService.getTodos()">Refresh</button>
+  <button (click)="todosQuery.refetch()">Refresh</button>
   <ul>
-    @for (todo of todos(); track todo.id) {
+    @for (todo of todosQuery.data(); track todo.id) {
       <li>{{ todo.title }}</li>
     } @empty {
       <li>No todos</li>

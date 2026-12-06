@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core'
 import { form, FormField, minLength, pattern, required } from '@angular/forms/signals'
+import { injectQuery } from '@tanstack/angular-query'
 import { Todo, TodoService } from './todo-service'
 
 @Component({
@@ -10,7 +11,12 @@ import { Todo, TodoService } from './todo-service'
 })
 export class TodoComponent {
   private readonly todoService = inject(TodoService)
-  todos = this.todoService.todos
+
+  readonly todosQuery = injectQuery(() => ({
+    queryKey: ['todos'],
+    queryFn: () => this.todoService.getTodos(),
+    // enabled: true, // default true
+  }))
 
   todoModel = signal<Todo>({
     id: String(Date.now()),
