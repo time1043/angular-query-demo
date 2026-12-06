@@ -4,7 +4,7 @@
     <button>Add Todo</button>
   </form>
 
-  <button>Refresh</button>
+  <button (click)="getTodos()">Refresh</button>
   <ul>
     @for (todo of todos(); track todo.id) {
       <li>{{ todo.title }}</li>
