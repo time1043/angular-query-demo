@@ -12,7 +12,7 @@
     </ul>
   }
 
-  <button (click)="getTodos()">Refresh</button>
+  <button (click)="todoService.getTodos()">Refresh</button>
   <ul>
     @for (todo of todos(); track todo.id) {
       <li>{{ todo.title }}</li>
