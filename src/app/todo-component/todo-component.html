@@ -1,1 +1,15 @@
-<p>todo-component works!</p>
+<div>
+  <form>
+    <input type="text" />
+    <button>Add Todo</button>
+  </form>
+
+  <button>Refresh</button>
+  <ul>
+    @for (todo of todos(); track todo.id) {
+      <li>{{ todo.title }}</li>
+    } @empty {
+      <li>No todos</li>
+    }
+  </ul>
+</div>

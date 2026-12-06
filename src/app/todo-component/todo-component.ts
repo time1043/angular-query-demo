@@ -1,4 +1,9 @@
-import { Component } from '@angular/core'
+import { Component, signal } from '@angular/core'
+
+interface Todo {
+  id: string
+  title: string
+}
 
 @Component({
   imports: [],
@@ -6,4 +11,9 @@ import { Component } from '@angular/core'
   styleUrl: './todo-component.css',
   templateUrl: './todo-component.html',
 })
-export class TodoComponent {}
+export class TodoComponent {
+  todos = signal<Todo[]>([
+    { id: '1', title: 'react' },
+    { id: '2', title: 'vue' },
+  ])
+}
