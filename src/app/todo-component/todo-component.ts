@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core'
-import { form, minLength, pattern, required, FormField } from '@angular/forms/signals'
+import { form, FormField, minLength, pattern, required } from '@angular/forms/signals'
 
 interface Todo {
   id: string
@@ -41,8 +41,22 @@ export class TodoComponent {
     if (this.todoForm().invalid()) return
 
     const newTodo = this.todoForm().value()
-    this.todos.update((todoList) => [...todoList, newTodo])
+    this.addTodo(newTodo)
 
     this.todoForm().value.set({ id: String(Date.now()), title: '' })
+  }
+
+  async addTodo(todo: Todo) {
+    const response = await fetch(`${url}/todos`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(todo),
+    })
+    if (!response.ok) {
+      throw new Error('Failed to add todo')
+    }
+    const data = (await response.json()) as Todo
+
+    this.todos.update((todoList) => [...todoList, data])
   }
 }
