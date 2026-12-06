@@ -1,1 +1,26 @@
 /* You can add global styles to this file, and also import other style files */
+.error {
+  margin: 4px 0 0;
+  color: #dc2626;
+  font-size: 13px;
+
+  ul {
+    margin: 0;
+    padding-left: 20px;
+    color: #dc2626;
+    font-size: 13px;
+  }
+
+  li {
+    margin-top: 4px;
+  }
+}
+
+input.ng-invalid {
+  border-color: #dc2626;
+}
+
+input.ng-invalid:focus {
+  outline: 2px solid #fee2e2;
+  border-color: #dc2626;
+}

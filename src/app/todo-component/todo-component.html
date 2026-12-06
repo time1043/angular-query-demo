@@ -1,8 +1,16 @@
 <div>
   <form>
-    <input type="text" />
-    <button>Add Todo</button>
+    <input type="text" [formField]="todoForm.title" />
+    <button type="button" (click)="onAddTodo()">Add Todo</button>
   </form>
+  @if (todoForm.title().invalid()) {
+    <p class="error">title has validation errors:</p>
+    <ul class="error">
+      @for (error of todoForm.title().errors(); track error.message) {
+        <li>{{ error.message }}</li>
+      }
+    </ul>
+  }
 
   <button (click)="getTodos()">Refresh</button>
   <ul>
