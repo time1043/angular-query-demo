@@ -3,3 +3,8 @@ allowBuilds:
   esbuild: true
   lmdb: true
   msgpackr-extract: true
+minimumReleaseAgeExclude:
+  - '@tanstack/angular-query-devtools@5.108.6'
+  - '@tanstack/angular-query@5.108.6'
+  - '@tanstack/query-core@5.108.6'
+  - '@tanstack/query-devtools@5.108.6'
